@@ -4,8 +4,8 @@ from starlette_graphene3 import GraphQLApp, make_playground_handler
 from sqlalchemy import create_engine, Column, Integer, String as saString
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import declarative_base, relationship, Session
+from app.settings.config import DB_URL
 
-DB_URL = "postgresql+psycopg2://neondb_owner:npg_Jc7TgNYI5VZM@ep-lucky-feather-as56dujv-pooler.c-4.eu-central-1.aws.neon.tech/neondb?sslmode=require"
 engine = create_engine(DB_URL)
 
 Base = declarative_base()

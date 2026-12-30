@@ -1,11 +1,12 @@
 from graphene import Schema
 from fastapi import FastAPI
 from starlette_graphene3 import GraphQLApp, make_playground_handler
-from app.gql.gql_queries import Query
 from app.db.database import prepare_database, Session
 from app.db.models import Employer, Job
+from app.gql.gql_queries import Query
+from app.gql.mutations import Mutation
 
-schema = Schema(query=Query)
+schema = Schema(query=Query, mutation=Mutation)
 
 app = FastAPI()
 
